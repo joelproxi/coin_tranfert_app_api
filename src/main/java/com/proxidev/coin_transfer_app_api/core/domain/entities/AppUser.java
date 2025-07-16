@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.domain.models;
+package com.proxidev.coin_transfer_app_api.core.domain.entities;
 
 import java.util.UUID;
 

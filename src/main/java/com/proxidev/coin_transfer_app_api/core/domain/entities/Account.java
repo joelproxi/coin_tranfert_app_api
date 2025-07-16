@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.domain.models;
+package com.proxidev.coin_transfer_app_api.core.domain.entities;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,7 +11,7 @@ import java.util.UUID;
 @Data
 public class Account {
     private UUID id;
-    private Double amount;
+    private Double balance;
     private String currency;
     private UUID userId;
 }
