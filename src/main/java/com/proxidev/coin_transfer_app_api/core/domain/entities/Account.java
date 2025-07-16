@@ -1,6 +1,6 @@
 package com.proxidev.coin_transfer_app_api.core.domain.entities;
 
-import com.proxidev.coin_transfer_app_api.core.domain.valueobject.Money;
+import com.proxidev.coin_transfer_app_api.core.domain.valueobjects.Money;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

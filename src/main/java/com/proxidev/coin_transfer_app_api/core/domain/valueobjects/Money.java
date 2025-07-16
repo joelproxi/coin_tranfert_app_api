@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.core.domain.valueobject;
+package com.proxidev.coin_transfer_app_api.core.domain.valueobjects;
 
 import java.math.BigDecimal;
 
