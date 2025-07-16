@@ -9,4 +9,5 @@ public interface AccountRepository {
     Account save(Account account);
     Optional<Account> findById(UUID id);
     Optional<Account> findByAccountNumber(String accountNumber);
+    
 }

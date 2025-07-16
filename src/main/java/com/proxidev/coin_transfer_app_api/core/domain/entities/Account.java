@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @AllArgsConstructor
@@ -13,8 +14,11 @@ import java.util.UUID;
 public class Account {
     private UUID id;
     private Money balance;
-    private String currency;
     private UUID userId;
     private String accountNumber;
-    private AccountType accountType = AccountType.CUSTOMER;
+    private boolean isActive;
+    private boolean isLocked;
+    private AccountType accountType = AccountType.CUSTOMER_ACCOUNT;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
