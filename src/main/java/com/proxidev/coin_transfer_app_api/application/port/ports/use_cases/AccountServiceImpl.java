@@ -1,7 +1,7 @@
-package com.proxidev.coin_transfer_app_api.application.ports.ports.use_cases;
+package com.proxidev.coin_transfer_app_api.application.port.ports.use_cases;
 
 import com.proxidev.coin_transfer_app_api.domain.account.Account;
-import com.proxidev.coin_transfer_app_api.application.ports.ports.in.AccountService;
+import com.proxidev.coin_transfer_app_api.application.port.in.account.AccountService;
 
 import java.util.Optional;
 
