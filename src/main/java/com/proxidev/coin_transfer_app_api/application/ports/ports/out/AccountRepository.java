@@ -1,6 +1,6 @@
-package com.proxidev.coin_transfer_app_api.core.domain.ports.out;
+package com.proxidev.coin_transfer_app_api.application.ports.ports.out;
 
-import com.proxidev.coin_transfer_app_api.core.domain.entities.Account;
+import com.proxidev.coin_transfer_app_api.domain.account.Account;
 
 import java.util.Optional;
 import java.util.UUID;

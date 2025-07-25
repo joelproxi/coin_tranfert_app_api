@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.core.domain.valueobjects;
+package com.proxidev.coin_transfer_app_api.domain.email;
 import java.util.regex.Pattern;
 
 public class Email {
