@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.Objects;
 
 @Slf4j
-public class AddDeviceService<T> implements AddDeviceUseCase {
+public class AddDeviceService implements AddDeviceUseCase {
 	private final DeviceRepository deviceRepository;
 
 	public AddDeviceService(DeviceRepository deviceRepository) {
@@ -23,8 +23,9 @@ public class AddDeviceService<T> implements AddDeviceUseCase {
 		Objects.requireNonNull(device.getPublicKey(), "Device PublicKey must not be null");
 
 		try {
-			deviceRepository.save(device);
-			log.info("Device added successfully: <Device id:{} - userId:{}>", device.getDeviceId(), device.getUserId());;
+			var res = deviceRepository.save(device);
+			log.info("Device added successfully: <Device id:{} - userId:{}>", device.getDeviceId(), device.getUserId());
+			log.info("Device added successfully: <Device id:{} - userId:{}>", res.getDeviceId(), res.getUserId());
 			return true;
 		} catch (Exception e) {
 			// Log the exception if necessary

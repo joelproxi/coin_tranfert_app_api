@@ -41,8 +41,6 @@ public class AccountController {
     }
 
 
-
-
     @GetMapping("/search")
     public ResponseEntity<Account> findAccount(@RequestParam String query) {
         Optional<Account> account = findAccountUseCase.findByUserIdOrNumber(query);
