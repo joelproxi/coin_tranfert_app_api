@@ -12,14 +12,5 @@ public interface FindAccountUseCase {
 
     Optional<Account> findAccountById(UUID id);
 
-    Optional<Account> findAccountByAccountNumber(String accountNumber);
-
     List<Account> findAllAccounts(int page, int size);
-
-    Account updateAccount(Account account);
-
-    Boolean toggleActiveAccount(UUID id, Boolean active);
-
-    Boolean toggleLockAccount(UUID id, Boolean lock);
-
 }
