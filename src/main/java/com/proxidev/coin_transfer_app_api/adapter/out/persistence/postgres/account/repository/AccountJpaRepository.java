@@ -19,6 +19,9 @@ public interface AccountJpaRepository extends JpaRepository<AccountEntity, UUID>
 	@Query("SELECT a FROM AccountEntity a WHERE a.userId = :userId OR a.accountNumber LIKE %:query%")
 	Optional<AccountEntity> findByUserIdOrAccountNumberContaining(@Param("userId") UUID userId, @Param("query") String accountNumber);
 
+	@Query("SELECT a FROM  AccountEntity a WHERE a.isActive = :active")
+	Page<AccountEntity> findByIsActive(Pageable pageable, Boolean active);
 
-	Page<AccountEntity> findByIsActiveTrue(Pageable pageable);
+	@Query("SELECT a FROM AccountEntity a WHERE a.isLocked =: locked")
+	Page<AccountEntity> findByLocked(Pageable pageable, boolean locked);
 }
