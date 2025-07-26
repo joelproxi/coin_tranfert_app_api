@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1753504648832-1
+      author: proxidev
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_devices
+                  name: device_id
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: public_key
+                  type: VARCHAR(255)
+              - column:
+                  name: device_os
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: registered_at
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: last_seen_at
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_active
+                  type: BOOLEAN
+            tableName: devices
+  - changeSet:
+      id: 1753504648832-2
+      author: proxidev
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: public_key
+            constraintName: uc_devices_publickey
+            tableName: devices

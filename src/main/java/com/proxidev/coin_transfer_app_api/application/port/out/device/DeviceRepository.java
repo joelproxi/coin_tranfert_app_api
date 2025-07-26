@@ -1,0 +1,58 @@
+package com.proxidev.coin_transfer_app_api.application.port.out.device;
+
+import com.proxidev.coin_transfer_app_api.domain.device.Device;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface DeviceRepository {
+	/**
+	 * Saves the device information.
+	 *
+	 * @param device the device information to save
+	 * @return the saved device information
+	 */
+	Device save(Device device);
+
+	/**
+	 * Finds a device by its ID.
+	 *
+	 * @param id the ID of the device
+	 * @return the found device, or an empty Optional if not found
+	 */
+	Optional<Device> findById(String id);
+
+	/**
+	 * Updates the device information.
+	 *
+	 * @param device the device information to update
+	 * @return the updated device information
+	 */
+	Device update(Device device);
+
+	Optional<Device> findByUserId(UUID userId);
+
+	/**
+	 * Deletes a device by its ID.
+	 *
+	 * @param id the ID of the device to delete
+	 */
+	void deleteById(String id);
+
+
+	/**
+	 * Finds a device by its public key.
+	 *
+	 * @param publicKey the public key of the device
+	 * @return the found device, or an empty Optional if not found
+	 */
+	Optional<Device> findByPublicKey(String publicKey);
+
+
+	/**
+	 * Updates the last seen timestamp of a device.
+	 *
+	 * @param deviceId the ID of the device to update
+	 */
+	void updateLastSeenAt(String deviceId);
+}
