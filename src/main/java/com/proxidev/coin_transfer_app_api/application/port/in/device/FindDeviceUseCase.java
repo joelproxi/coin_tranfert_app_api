@@ -30,5 +30,4 @@ public interface FindDeviceUseCase {
 	 * @return A Optional Device indicating whether the device was found.
 	 */
 	Optional<Device> findDeviceById(String deviceId);
-
 }
