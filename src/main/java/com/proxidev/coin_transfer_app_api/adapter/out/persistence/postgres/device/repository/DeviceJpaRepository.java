@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.entity.repository;
+package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.repository;
 
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 import org.springframework.data.jpa.repository.JpaRepository;
