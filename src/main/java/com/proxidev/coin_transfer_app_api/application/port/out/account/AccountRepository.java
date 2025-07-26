@@ -1,9 +1,9 @@
 package com.proxidev.coin_transfer_app_api.application.port.out.account;
 
-import com.proxidev.coin_transfer_app_api.domain.account.Account;
-
 import java.util.Optional;
 import java.util.UUID;
+
+import com.proxidev.coin_transfer_app_api.domain.account.Account;
 
 public interface AccountRepository {
     Account save(Account account);
