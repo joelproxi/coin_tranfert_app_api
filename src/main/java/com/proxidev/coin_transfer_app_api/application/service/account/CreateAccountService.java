@@ -23,8 +23,9 @@ public class CreateAccountService implements CreateAccountUseCase {
 		Objects.requireNonNull(account.getAccountType(), "Account type must not be null");
 		Objects.requireNonNull(account.getBalance(), "Account balance must not be null");
 
+		// Créer un nouvel objet Account sans ID (laissé à JPA)
 		Account newAccount = new Account(
-				UUID.randomUUID(),
+				null, // ID sera généré par JPA
 				account.getBalance(),
 				account.getUserId(),
 				this.generateAccountNumber(account.getBalance()),
@@ -39,6 +40,14 @@ public class CreateAccountService implements CreateAccountUseCase {
 	}
 
 	private String generateAccountNumber(Money money) {
-		return "CM-" + money.currency() + "-" + ThreadLocalRandom.current().nextInt(10, 99);
+		int part1 = ThreadLocalRandom.current().nextInt(10, 99);
+		int part2 = ThreadLocalRandom.current().nextInt(10, 99);
+		return String.format("CM-%s-%s-%s",
+				money.currency().toString().replace(".", ""),
+				part1,
+				part2
+		);
+
+
 	}
 }

@@ -52,4 +52,8 @@ public class AccountEntity {
 	@Column(name = "updated_at", nullable = false)
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
+
+	@Version
+	@Column(name = "version", nullable = false)
+	private Long version;
 }

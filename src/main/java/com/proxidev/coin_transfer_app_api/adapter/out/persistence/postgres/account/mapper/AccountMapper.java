@@ -29,7 +29,10 @@ public class AccountMapper {
 		}
 
 		AccountEntity entity = new AccountEntity();
-		entity.setId(domain.getId());
+		// Ne pas définir l'ID pour les nouvelles entités (laissé à JPA)
+		if (domain.getId() != null) {
+			entity.setId(domain.getId());
+		}
 		entity.setBalance(domain.getBalance());
 		entity.setUserId(domain.getUserId());
 		entity.setAccountNumber(domain.getAccountNumber());
@@ -38,6 +41,11 @@ public class AccountMapper {
 		entity.setAccountType(domain.getAccountType());
 		entity.setCreatedAt(domain.getCreatedAt());
 		entity.setUpdatedAt(domain.getUpdatedAt());
+		
+		// Initialiser la version pour les nouvelles entités
+		if (domain.getId() == null) {
+			entity.setVersion(0L);
+		}
 
 		return entity;
 	}
