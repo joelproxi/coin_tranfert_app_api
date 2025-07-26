@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1753494871200-1
+      author: proxidev
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_accounts
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_number
+                  type: VARCHAR(255)
+              - column:
+                    constraints:
+                        nullable: false
+                    name: balance_currency
+                    type: VARCHAR(3)
+              - column:
+                    constraints:
+                        nullable: false
+                    name: balance_amount
+                    type: DECIMAL(10, 4)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_active
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_locked
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_type
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: DATETIME
+            tableName: accounts
+  - changeSet:
+      id: 1753494871200-2
+      author: proxidev
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: account_number
+            constraintName: uc_accounts_account_number
+            tableName: accounts
+

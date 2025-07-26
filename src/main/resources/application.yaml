@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: coin_transfer_app
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/coin_transfer_v2
+    username: proxi
+    password: proxi
+    driver-class-name: org.postgresql.Driver
+
