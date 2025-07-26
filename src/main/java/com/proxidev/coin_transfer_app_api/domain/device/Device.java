@@ -16,7 +16,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Device {
-	private UUID id;
 	private UUID userId;
 	private String deviceId;
 	private String publicKey;
