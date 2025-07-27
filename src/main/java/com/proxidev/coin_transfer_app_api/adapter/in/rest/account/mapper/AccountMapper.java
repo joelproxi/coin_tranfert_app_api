@@ -1,5 +1,6 @@
-package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.account.mapper;
+package com.proxidev.coin_transfer_app_api.adapter.in.rest.account.mapper;
 
+import com.proxidev.coin_transfer_app_api.adapter.in.rest.account.dto.CreateAccountRequest;
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.account.entity.AccountEntity;
 import com.proxidev.coin_transfer_app_api.domain.account.Account;
 
@@ -48,5 +49,18 @@ public class AccountMapper {
 		}
 
 		return entity;
+	}
+
+	public static Account fromRequest(CreateAccountRequest request) {
+		if (request == null) {
+			return null;
+		}
+		Account account = new Account();
+		account.setUserId(request.getUserId());
+		account.setAccountType(request.getAccountType());
+		account.setBalance(request.getBalance());
+		account.setActive(request.isActive());
+		account.setLocked(request.isLocked());
+		return account;
 	}
 }

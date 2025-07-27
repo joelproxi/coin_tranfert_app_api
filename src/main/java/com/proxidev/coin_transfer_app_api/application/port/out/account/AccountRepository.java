@@ -1,5 +1,6 @@
 package com.proxidev.coin_transfer_app_api.application.port.out.account;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -10,4 +11,7 @@ public interface AccountRepository {
     Optional<Account> findById(UUID id);
     Optional<Account> findByUserIdOrNumber(String query);
     Account update(Account account, UUID id);
+    Boolean toggleLockAccount(UUID id, boolean lock);
+    Boolean toggleActivateAccount(UUID id, boolean activate);
+    List<Account> findAll(int page, int size);
 }

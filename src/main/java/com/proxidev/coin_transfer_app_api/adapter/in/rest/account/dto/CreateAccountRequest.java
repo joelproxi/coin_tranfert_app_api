@@ -15,6 +15,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreateAccountRequest {
+    private UUID id;
     @NotNull(message = "User ID is required")
     private UUID userId;
     

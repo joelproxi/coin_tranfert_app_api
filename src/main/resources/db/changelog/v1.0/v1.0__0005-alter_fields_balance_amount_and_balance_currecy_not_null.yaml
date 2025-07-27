@@ -1,0 +1,13 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 1753571469922-1
+      author: proxidev
+      changes:
+        - addNotNullConstraint:
+            tableName: accounts
+            columnName: balance_currency
+            columnDataType: VARCHAR(3)
+        - addNotNullConstraint:
+            tableName: accounts
+            columnName: balance_amount
