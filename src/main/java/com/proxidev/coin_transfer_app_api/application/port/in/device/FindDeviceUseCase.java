@@ -33,5 +33,13 @@ public interface FindDeviceUseCase {
 	 */
 	Optional<Device> findDeviceById(String deviceId);
 
+	/**
+	 * Finds all devices associated with a user.
+	 *
+	 * @param page The page number for pagination.
+	 * @param size The number of devices per page.
+	 * @param userId The ID of the user whose devices are to be found.
+	 * @return A list of devices associated with the user.
+	 */
 	List<Device> findAllDevice(int page, int size, UUID userId);
 }
