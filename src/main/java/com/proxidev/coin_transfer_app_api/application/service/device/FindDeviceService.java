@@ -5,8 +5,10 @@ import com.proxidev.coin_transfer_app_api.application.port.out.device.DeviceRepo
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 import org.webjars.NotFoundException;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 public class FindDeviceService implements FindDeviceUseCase {
 	private final DeviceRepository deviceRepository;
@@ -36,5 +38,13 @@ public class FindDeviceService implements FindDeviceUseCase {
 		var device = deviceRepository.findById(deviceId)
 				.orElseThrow(() -> new NotFoundException("Device not found with ID: " + deviceId));;
 		return Optional.of(device);
+	}
+
+	@Override
+	public List<Device> findAllDevice(int page, int size, UUID userId) {
+		Objects.requireNonNull(userId, "User ID must not be null");
+
+		var devices = deviceRepository.findAll(page, size, userId);
+		return List.of();
 	}
 }

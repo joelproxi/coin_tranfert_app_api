@@ -3,6 +3,8 @@ package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.devi
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.mapper.DeviceMapper;
 import com.proxidev.coin_transfer_app_api.application.port.out.device.DeviceRepository;
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -83,5 +85,13 @@ public class DeviceRepositoryImpl implements DeviceRepository {
 		return deviceJpaRepository.findByUserIdAndDeviceId(userId, deviceId)
 				.map(deviceMapper::toDomain)
 				.or(Optional::empty);
+	}
+
+	@Override
+	public List<Device> findAll(int page, int size, UUID userId) {
+		Objects.requireNonNull(userId, "Device ID must not be null");
+		Pageable pageable = PageRequest.of(page, size);
+		var devices = deviceJpaRepository.findAllByUserId(userId, pageable);
+		return devices.stream().map(deviceMapper::toDomain).toList();
 	}
 }

@@ -2,7 +2,9 @@ package com.proxidev.coin_transfer_app_api.application.port.in.device;
 
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface FindDeviceUseCase {
 
@@ -30,4 +32,6 @@ public interface FindDeviceUseCase {
 	 * @return A Optional Device indicating whether the device was found.
 	 */
 	Optional<Device> findDeviceById(String deviceId);
+
+	List<Device> findAllDevice(int page, int size, UUID userId);
 }

@@ -65,4 +65,6 @@ public interface DeviceRepository {
 	 * @return the found device, or an empty Optional if not found
 	 */
 	Optional<Device> findByUserIdAndDeviceId(String userId, String deviceId);
+
+	List<Device> findAll(int page, int size, UUID userId);
 }
