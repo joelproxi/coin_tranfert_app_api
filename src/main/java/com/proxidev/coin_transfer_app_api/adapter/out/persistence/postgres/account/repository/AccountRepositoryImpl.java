@@ -1,7 +1,7 @@
 package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.account.repository;
 
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.account.entity.AccountEntity;
-import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.account.mapper.AccountMapper;
+import com.proxidev.coin_transfer_app_api.adapter.in.rest.account.mapper.AccountMapper;
 import com.proxidev.coin_transfer_app_api.application.port.out.account.AccountRepository;
 import com.proxidev.coin_transfer_app_api.domain.account.Account;
 import org.springframework.data.domain.Page;
@@ -49,7 +49,6 @@ public class AccountRepositoryImpl implements AccountRepository {
 	public Account update(Account account, UUID id) {
 		var existingAccount = accountJpaRepository.findById(id)
 				.orElseThrow(() -> new RuntimeException("Account not found"));
-
 		var updatedEntity = AccountMapper.toEntity(account);
 		updatedEntity.setId(existingAccount.getId());
 		var savedEntity = accountJpaRepository.save(updatedEntity);

@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1753545284199-1
+      author: proxidev
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            tableName: accounts
+            columns:
+              - column:
+                  name: balance_currency
+                  type: VARCHAR(3)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: balance_amount
+                  type: DECIMAL(10, 2)
+                  constraints:
+                    nullable: true

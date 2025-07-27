@@ -36,7 +36,6 @@ public class FindAccountService implements FindAccountUseCase {
         return accountRepository.findAll(page, size);
     }
 
-
     private void validateUUID(UUID id) {
         Objects.requireNonNull(id, "Id must not be null");
         if (id.toString().length() < 6) {
