@@ -4,6 +4,9 @@ import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.devic
 import com.proxidev.coin_transfer_app_api.application.port.out.device.DeviceRepository;
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,7 +31,10 @@ public class DeviceRepositoryImpl implements DeviceRepository {
 
 	@Override
 	public Optional<Device> findById(String id) {
-		return Optional.empty();
+		Objects.requireNonNull(id, "Device ID must not be null");
+		return deviceJpaRepository.findById(id)
+				.map(deviceMapper::toDomain)
+				.or(Optional::empty);
 	}
 
 	@Override
@@ -37,27 +43,45 @@ public class DeviceRepositoryImpl implements DeviceRepository {
 	}
 
 	@Override
-	public Optional<Device> findByUserId(UUID userId) {
-		return Optional.empty();
+	public List<Device> findByUserId(UUID userId) {
+		Objects.requireNonNull(userId, "Device ID must not be null");
+		return deviceJpaRepository.findByUserId(userId)
+				.stream().map(deviceMapper::toDomain).toList();
 	}
 
 	@Override
 	public void deleteById(String id) {
+		Objects.requireNonNull(id, "Device ID must not be null");
+		if (!deviceJpaRepository.existsById(id)) {
+			throw new IllegalArgumentException("Device not found with ID: " + id);
+		}
+		deviceJpaRepository.deleteById(id);
 
 	}
 
 	@Override
 	public Optional<Device> findByPublicKey(String publicKey) {
-		return Optional.empty();
+		Objects.requireNonNull(publicKey, "Public Key must not be null");
+		return deviceJpaRepository.findByPublicKey(publicKey)
+				.map(deviceMapper::toDomain)
+				.or(Optional::empty);
 	}
 
 	@Override
 	public void updateLastSeenAt(String deviceId) {
-
+		Objects.requireNonNull(deviceId, "Device ID must not be null");
+		var device = deviceJpaRepository.findById(deviceId)
+				.orElseThrow(() -> new IllegalArgumentException("Device not found with ID: " + deviceId));
+		device.setLastSeenAt(LocalDateTime.now());
+		deviceJpaRepository.save(device);
 	}
 
 	@Override
 	public Optional<Device> findByUserIdAndDeviceId(String userId, String deviceId) {
-		return Optional.empty();
+		Objects.requireNonNull(userId, "Device ID must not be null");
+		Objects.requireNonNull(deviceId, "Device ID must not be null");
+		return deviceJpaRepository.findByUserIdAndDeviceId(userId, deviceId)
+				.map(deviceMapper::toDomain)
+				.or(Optional::empty);
 	}
 }

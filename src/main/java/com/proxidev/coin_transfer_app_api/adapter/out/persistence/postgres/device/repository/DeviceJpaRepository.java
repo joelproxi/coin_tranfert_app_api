@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Repository
@@ -25,7 +26,7 @@ public interface DeviceJpaRepository extends JpaRepository<DeviceEntity, String>
 	Optional<DeviceEntity> findByPublicKey(@Param("publicKey") String publicKey);
 
 	@Query("SELECT d FROM DeviceEntity d WHERE d.userId = :userId")
-	List<DeviceEntity> findByUserId(String userId);
+	List<DeviceEntity> findByUserId(UUID userId);
 
 	@Query("SELECT d FROM DeviceEntity d WHERE d.userId = :userId AND d.deviceId = :deviceId")
 	Optional<DeviceEntity> findByUserIdAndDeviceId(String userId, String deviceId);

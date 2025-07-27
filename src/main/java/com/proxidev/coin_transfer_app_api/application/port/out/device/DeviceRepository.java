@@ -2,6 +2,7 @@ package com.proxidev.coin_transfer_app_api.application.port.out.device;
 
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -30,7 +31,7 @@ public interface DeviceRepository {
 	 */
 	Device update(Device device);
 
-	Optional<Device> findByUserId(UUID userId);
+	List<Device> findByUserId(UUID userId);
 
 	/**
 	 * Deletes a device by its ID.
