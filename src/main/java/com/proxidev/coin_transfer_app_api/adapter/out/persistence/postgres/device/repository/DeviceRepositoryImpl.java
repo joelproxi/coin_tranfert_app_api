@@ -55,4 +55,9 @@ public class DeviceRepositoryImpl implements DeviceRepository {
 	public void updateLastSeenAt(String deviceId) {
 
 	}
+
+	@Override
+	public Optional<Device> findByUserIdAndDeviceId(String userId, String deviceId) {
+		return Optional.empty();
+	}
 }

@@ -53,9 +53,15 @@ public interface DeviceRepository {
 	 * Updates the last seen timestamp of a device.
 	 *
 	 * @param deviceId the ID of the device to update
-	 * @return the updateddevice information
 	 */
 	void updateLastSeenAt(String deviceId);
 
+	/**
+	 * Finds a device by user ID and device ID.
+	 *
+	 * @param userId the ID of the user
+	 * @param deviceId the ID of the device
+	 * @return the found device, or an empty Optional if not found
+	 */
 	Optional<Device> findByUserIdAndDeviceId(String userId, String deviceId);
 }

@@ -26,4 +26,7 @@ public interface DeviceJpaRepository extends JpaRepository<DeviceEntity, String>
 
 	@Query("SELECT d FROM DeviceEntity d WHERE d.userId = :userId")
 	List<DeviceEntity> findByUserId(String userId);
+
+	@Query("SELECT d FROM DeviceEntity d WHERE d.userId = :userId AND d.deviceId = :deviceId")
+	Optional<DeviceEntity> findByUserIdAndDeviceId(String userId, String deviceId);
 }
