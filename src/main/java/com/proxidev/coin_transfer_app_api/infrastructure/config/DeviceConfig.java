@@ -1,6 +1,6 @@
 package com.proxidev.coin_transfer_app_api.infrastructure.config;
 
-import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.mapper.DeviceMapper;
+import com.proxidev.coin_transfer_app_api.adapter.in.rest.device.mapper.DeviceMapper;
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.repository.DeviceJpaRepository;
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.repository.DeviceRepositoryImpl;
 import com.proxidev.coin_transfer_app_api.application.port.in.device.AddDeviceUseCase;

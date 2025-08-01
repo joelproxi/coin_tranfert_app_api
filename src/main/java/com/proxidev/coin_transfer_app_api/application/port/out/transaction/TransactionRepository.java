@@ -46,17 +46,16 @@ public interface TransactionRepository {
 	 */
 	boolean existsById(UUID id);
 
-
-	Optional<Transaction> findBySender(UUID senderId);
+	List<Transaction> findBySender(UUID senderId);
 
 	/**
 	 * Finds a transaction by sender and receiver IDs.
 	 *
 	 * @param senderId The ID of the sender.
 	 * @param receiverId The ID of the receiver.
-	 * @return An Optional containing the transaction if found, or empty if not found.
+	 * @return A List containing the transaction if found, or empty if not found.
 	 */
-	Optional<Transaction> findByReceiver(UUID senderId, UUID receiverId);
+	List<Transaction> findByReceiver(UUID senderId, UUID receiverId);
 
 	/**
 	 * Finds all transactions associated with a user.
@@ -68,8 +67,9 @@ public interface TransactionRepository {
 	 */
 	List<Transaction> findAllByUser(int page, int size, UUID userId);
 
-
 	List<Transaction> findAllByCountry(int page, int size, String countryCode);
+
+	List<Transaction> unsyncedList();
 
 
 }

@@ -1,4 +1,4 @@
-package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.mapper;
+package com.proxidev.coin_transfer_app_api.adapter.in.rest.device.mapper;
 
 import com.proxidev.coin_transfer_app_api.adapter.in.rest.device.dto.DeviceRequest;
 import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.entity.DeviceEntity;

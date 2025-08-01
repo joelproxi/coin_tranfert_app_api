@@ -1,6 +1,6 @@
 package com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.repository;
 
-import com.proxidev.coin_transfer_app_api.adapter.out.persistence.postgres.device.mapper.DeviceMapper;
+import com.proxidev.coin_transfer_app_api.adapter.in.rest.device.mapper.DeviceMapper;
 import com.proxidev.coin_transfer_app_api.application.port.out.device.DeviceRepository;
 import com.proxidev.coin_transfer_app_api.domain.device.Device;
 import org.springframework.data.domain.PageRequest;
